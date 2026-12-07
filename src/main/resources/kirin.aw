@@ -1,6 +1,6 @@
 accessWidener       v2       official
-accessible          method   net/minecraft/client/gui/components/WidgetTooltipHolder   createTooltipPositioner  (Lnet/minecraft/client/gui/navigation/ScreenRectangle;ZZ)Lnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;
-extendable          method   net/minecraft/client/gui/components/WidgetTooltipHolder   createTooltipPositioner  (Lnet/minecraft/client/gui/navigation/ScreenRectangle;ZZ)Lnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;
+accessible          method   net/minecraft/client/gui/components/WidgetTooltipHolder   createTooltipPositioner  (Lnet/minecraft/client/gui/navigation/ScreenRectangle;ZZZ)Lnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;
+extendable          method   net/minecraft/client/gui/components/WidgetTooltipHolder   createTooltipPositioner  (Lnet/minecraft/client/gui/navigation/ScreenRectangle;ZZZ)Lnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;
 accessible          field    net/minecraft/client/gui/components/AbstractWidget        tooltip                  Lnet/minecraft/client/gui/components/WidgetTooltipHolder;
 mutable             field    net/minecraft/client/gui/components/AbstractWidget        tooltip                  Lnet/minecraft/client/gui/components/WidgetTooltipHolder;
 

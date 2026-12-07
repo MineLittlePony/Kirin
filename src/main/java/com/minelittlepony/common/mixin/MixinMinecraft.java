@@ -1,6 +1,5 @@
 package com.minelittlepony.common.mixin;
 
-import com.minelittlepony.common.client.gui.ITickableElement;
 import com.minelittlepony.common.client.gui.IViewRoot;
 import com.minelittlepony.common.client.gui.dimension.Bounds;
 import com.minelittlepony.common.event.ScreenInitCallback;
@@ -51,18 +50,6 @@ abstract class MixinMinecraft implements AssetsDirProvider {
             bounds.width = client.getWindow().getGuiScaledWidth();
             bounds.height = client.getWindow().getGuiScaledHeight();
             ScreenInitCallback.EVENT.invoker().init(screen, screen);
-        }
-    }
-
-    @Inject(method = "runTick(Z)V", at = @At("HEAD"))
-    public void onTick(CallbackInfo info) {
-        Minecraft client = Minecraft.getInstance();
-        if (client.gui.screen() instanceof IViewRoot root) {
-            root.getChildElements().forEach(element -> {
-                if (element instanceof ITickableElement t) {
-                    t.tick();
-                }
-            });
         }
     }
 }

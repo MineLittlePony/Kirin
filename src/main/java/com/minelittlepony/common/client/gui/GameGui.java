@@ -13,6 +13,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 
@@ -63,7 +64,7 @@ public class GameGui extends Screen {
      * @param event The sound event to play.
      */
     public static void playSound(SoundEvent event) {
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(event, 1));
+        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(event)));
     }
 
     /**
@@ -71,8 +72,8 @@ public class GameGui extends Screen {
      *
      * @param event The sound event to play.
      */
-    public static void playSound(Holder.Reference<SoundEvent> event) {
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(event, 1));
+    public static void playSound(Holder<SoundEvent> event) {
+        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(event));
     }
 
     /**
@@ -106,12 +107,12 @@ public class GameGui extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float partialTicks) {
-        super.extractRenderState(context, mouseX, mouseY, partialTicks);
-        drawDebugOverlays(context, mouseX, mouseY);
+    public void extractRenderState(GuiGraphicsExtractor context) {
+        super.extractRenderState(context);
+        drawDebugOverlays(context);
     }
 
-    private void drawDebugOverlays(GuiGraphicsExtractor context, int mouseX, int mouseY) {
+    private void drawDebugOverlays(GuiGraphicsExtractor context) {
         if (drawDebugBounds || drawAllDebugBounds) {
             context.pose().pushMatrix();
             Padding padding = getContentPadding();
@@ -122,7 +123,7 @@ public class GameGui extends Screen {
                 if (!isUnFixedPosition(bound)) {
                     bound = bound.offset(scrollOffset);
                 }
-                if (bound.contains(mouseX, mouseY)) {
+                if (bound.contains(context.mouseX(), context.mouseY())) {
                     bound.debugMeasure(context);
                 }
                 bound.draw(context, color);

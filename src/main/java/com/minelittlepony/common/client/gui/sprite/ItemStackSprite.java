@@ -43,14 +43,9 @@ public class ItemStackSprite implements ISprite {
         return this;
     }
 
-    @Override
-    public void render(GuiGraphicsExtractor context, int x, int y, int mouseX, int mouseY, float tickDelta) {
-        render(context, x, y, mouseX, mouseY, tickDelta, 1);
-    }
-
     @SuppressWarnings("deprecation")
     @Override
-    public void render(GuiGraphicsExtractor context, int x, int y, int mouseX, int mouseY, float tickDelta, float alpha) {
+    public void render(GuiGraphicsExtractor context, int x, int y, float alpha) {
         if (alpha >= 0.5F && stack != null) {
             if (itemStack == null) {
                 if (stack.item().areComponentsBound()) {

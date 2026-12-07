@@ -3,7 +3,6 @@ package com.minelittlepony.common.client.gui.scrollable;
 import com.minelittlepony.common.client.gui.dimension.Bounds;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.util.Mth;
 
 public class ScrollbarScrubber {
 
@@ -59,7 +58,7 @@ public class ScrollbarScrubber {
     }
 
     public void scrollTo(int position, boolean animate) {
-        targetPosition = Mth.clamp(position, 0, maximumPosition);
+        targetPosition = Math.clamp(position, 0, maximumPosition);
         if (!animate) {
             currentPosition = targetPosition;
         }
@@ -77,7 +76,7 @@ public class ScrollbarScrubber {
         scrollSpeed = containerLength == 0 ? 1 : contentLength / containerLength;
         scrollSpeed *= Minecraft.getInstance().getWindow().getGuiScale() / 3F;
 
-        scrubberLength = (int)Mth.clamp(containerLength - (float)Math.sqrt(maximumPosition), 15, containerLength / 2);
+        scrubberLength = (int)Math.clamp(containerLength - (float)Math.sqrt(maximumPosition), 15, containerLength / 2);
         gapLength = (int)containerLength - scrubberLength;
 
         scrollTo(targetPosition, false);
@@ -107,6 +106,6 @@ public class ScrollbarScrubber {
             return 2;
         }
 
-        return Mth.clamp((float)(coord - scrubberStart) / scrubberLength, 0, 1);
+        return Math.clamp((float)(coord - scrubberStart) / scrubberLength, 0, 1);
     }
 }

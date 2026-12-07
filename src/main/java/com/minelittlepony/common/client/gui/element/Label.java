@@ -59,7 +59,7 @@ public class Label extends Button {
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor context, int mouseX, int mouseY, float partialTicks) {
+    public void extractContents(GuiGraphicsExtractor context) {
         int textY = (int)(getY() + Minecraft.getInstance().font.lineHeight/1.5F);
 
         if (center) {

@@ -11,10 +11,10 @@ import com.minelittlepony.common.client.gui.dimension.Bounds;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ActiveTextCollector;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.InputWithModifiers;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.ARGB;
@@ -83,9 +83,9 @@ public class Toggle extends Button implements IField<Boolean, Toggle> {
 
     @Override
     protected void renderBackground(GuiGraphicsExtractor context, Minecraft mc, int mouseX, int mouseY) {
-        context.blitSprite(RenderPipelines.GUI_TEXTURED, TEXTURES.get(false, isFocused()), getX(), getY(), getWidth(), getHeight(), ARGB.white(alpha));
+        context.blitSprite(GuiPipeline.TEXTURED, TEXTURES.get(false, isFocused()), getX(), getY(), getWidth(), getHeight(), ARGB.white(alpha));
         int sliderX = getX() + (on ? getWidth() - 8 : 0);
-        context.blitSprite(RenderPipelines.GUI_TEXTURED, TEXTURES.get(active, isFocused()), sliderX, getY(), 8, getHeight(), ARGB.white(alpha));
+        context.blitSprite(GuiPipeline.TEXTURED, TEXTURES.get(active, isFocused()), sliderX, getY(), 8, getHeight(), ARGB.white(alpha));
     }
 
     @Override

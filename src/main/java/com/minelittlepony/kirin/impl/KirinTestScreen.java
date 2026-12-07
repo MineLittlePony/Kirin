@@ -47,8 +47,7 @@ class KirinTestScreen extends GameGui {
     }
 
     private void rebuildContent() {
-        addRenderableOnly(content);
-        getChildElements().add(content);
+        addRenderableWidget(content);
 
         addButton(new Label(width / 2, 5).setCentered()).getStyle().setText(getTitle().getString());
         addButton(new Button(width / 2 - 100, height - 25))
@@ -73,7 +72,7 @@ class KirinTestScreen extends GameGui {
             })
             .getStyle()
                 .setText("Toggle")
-                .setTooltip("This is a toggle");
+                .setTooltip("This is a toggle - at x0,y0");
         content.addButton(new Slider(LEFT, row += 20, 0, 100, 50))
             .getStyle()
                 .setText("Slider")
@@ -114,7 +113,7 @@ class KirinTestScreen extends GameGui {
             .setCentered()
             .onUpdate(button -> {
                 ticker++;
-                button.getStyle().setColor(colors[(ticker / 10) % colors.length].getTextColor());
+                button.getStyle().setColor(CommonColors.TEXTURE_TINT_COLORS.pick(colors[(ticker / 10) % colors.length]));
             })
             .getStyle()
                 .setText("This is a label")

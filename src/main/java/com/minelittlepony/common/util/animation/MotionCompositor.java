@@ -1,6 +1,5 @@
 package com.minelittlepony.common.util.animation;
 
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 
@@ -37,7 +36,7 @@ public class MotionCompositor {
 
         assert !Float.isNaN((float)roll);
 
-        return Mth.clamp(roll, -54, 54);
+        return Math.clamp(roll, -54, 54);
     }
 
     /**
@@ -51,7 +50,7 @@ public class MotionCompositor {
             angle /= 2;
         }
 
-        angle = Mth.clamp(angle, -THIRD_PI, THIRD_PI);
+        angle = Math.clamp(angle, -THIRD_PI, THIRD_PI);
 
         return Math.toDegrees(angle);
     }

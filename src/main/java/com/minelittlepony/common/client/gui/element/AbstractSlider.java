@@ -11,18 +11,16 @@ import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import net.minecraft.client.InputType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
-import net.minecraft.util.Mth;
-
 import java.util.function.Function;
 
 /**
@@ -124,7 +122,7 @@ public abstract class AbstractSlider<T> extends Button implements IField<T, Abst
     }
 
     protected void setClampedValue(float value) {
-        value = Mth.clamp(value, 0, 1);
+        value = Math.clamp(value, 0, 1);
 
         if (value != this.value) {
             float initial = this.value;
@@ -187,8 +185,8 @@ public abstract class AbstractSlider<T> extends Button implements IField<T, Abst
 
     @Override
     protected void renderBackground(GuiGraphicsExtractor context, Minecraft mc, int mouseX, int mouseY) {
-        context.blitSprite(RenderPipelines.GUI_TEXTURED, TEXTURES.get(active, isHoveredOrFocused() && !handleFocused), getX(), getY(), getWidth(), getHeight(), ARGB.white(alpha));
-        context.blitSprite(RenderPipelines.GUI_TEXTURED, HANDLE_TEXTURES.get(active, isHoveredOrFocused() && handleFocused), getX() + getSliderX(), getY(), 8, getHeight(), ARGB.white(alpha));
+        context.blitSprite(GuiPipeline.TEXTURED, TEXTURES.get(active, isHighlighted() && !handleFocused), getX(), getY(), getWidth(), getHeight(), ARGB.white(alpha));
+        context.blitSprite(GuiPipeline.TEXTURED, HANDLE_TEXTURES.get(active, isHighlighted() && handleFocused), getX() + getSliderX(), getY(), 8, getHeight(), ARGB.white(alpha));
     }
 
     @Override
@@ -206,10 +204,10 @@ public abstract class AbstractSlider<T> extends Button implements IField<T, Abst
     }
 
     static float convertFromRange(float value, float min, float max) {
-        return (Mth.clamp(value, min, max) - min) / (max - min);
+        return (Math.clamp(value, min, max) - min) / (max - min);
     }
 
     static float convertToRange(float value, float min, float max) {
-        return Mth.clamp(min + (value * (max - min)), min, max);
+        return Math.clamp(min + (value * (max - min)), min, max);
     }
 }

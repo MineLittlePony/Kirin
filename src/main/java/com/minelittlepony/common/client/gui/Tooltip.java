@@ -77,7 +77,7 @@ public interface Tooltip extends NarrationSupplier {
         List<Component> lines = new ArrayList<>();
         lines.add(Component.empty());
 
-        text.visit((style, part) -> {
+        text.visitUnbounded((style, part) -> {
             List<Component> parts = LINE_SPLITTER.splitToList(part)
                     .stream()
                     .map(i -> Component.literal(i).setStyle(style))

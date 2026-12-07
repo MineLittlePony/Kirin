@@ -7,13 +7,13 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 public interface ISprite extends IBounded {
 
-    ISprite EMPTY = (_, _, _, _, _, _) -> {};
+    ISprite EMPTY = (_, _, _, _) -> {};
 
-    void render(GuiGraphicsExtractor context, int x, int y, int mouseX, int mouseY, float tickDelta);
-
-    default void render(GuiGraphicsExtractor context, int x, int y, int mouseX, int mouseY, float tickDelta, float alpha) {
-        render(context, x, y, mouseX, mouseY, tickDelta);
+    default void render(GuiGraphicsExtractor context, int x, int y) {
+        render(context, x, y, 1);
     }
+
+    void render(GuiGraphicsExtractor context, int x, int y, float alpha);
 
     @Override
     default Bounds getBounds() {

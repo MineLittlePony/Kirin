@@ -8,7 +8,6 @@ import org.jetbrains.annotations.Nullable;
 import org.joml.Vector2i;
 
 import com.minelittlepony.common.client.gui.ITextContext;
-import com.minelittlepony.common.client.gui.ITickableElement;
 import com.minelittlepony.common.client.gui.Tooltip;
 import com.minelittlepony.common.client.gui.dimension.Bounds;
 import com.minelittlepony.common.client.gui.dimension.IBounded;
@@ -17,18 +16,20 @@ import com.minelittlepony.common.client.gui.style.Style;
 import com.mojang.blaze3d.platform.cursor.CursorType;
 import com.mojang.blaze3d.platform.cursor.CursorTypes;
 
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ActiveTextCollector;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.GuiGraphicsExtractor.HoveredTextEffects;
 import net.minecraft.client.gui.components.AbstractButton;
+import net.minecraft.client.gui.components.Updatable;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.components.WidgetTooltipHolder;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
 import net.minecraft.client.input.InputWithModifiers;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -43,7 +44,7 @@ import net.minecraft.util.Mth;
  * @author     Sollace
  *
  */
-public class Button extends AbstractButton implements IBounded, ITextContext, IStyled<Button>, ITickableElement {
+public class Button extends AbstractButton implements IBounded, ITextContext, IStyled<Button>, Updatable {
     protected static final WidgetSprites TEXTURES = new WidgetSprites(
             Identifier.withDefaultNamespace("widget/button"),
             Identifier.withDefaultNamespace("widget/button_disabled"),
@@ -81,8 +82,8 @@ public class Button extends AbstractButton implements IBounded, ITextContext, IS
             }
 
             @Override
-            public ClientTooltipPositioner createTooltipPositioner(ScreenRectangle focus, boolean hovered, boolean focused) {
-                final ClientTooltipPositioner positioner = super.createTooltipPositioner(focus, hovered, focused);
+            public ClientTooltipPositioner createTooltipPositioner(ScreenRectangle focus, boolean hovered, boolean focused, boolean besideCursor) {
+                final ClientTooltipPositioner positioner = super.createTooltipPositioner(focus, hovered, focused, besideCursor);
                 return (sw, sh, x, y, w, h) -> positioner.positionTooltip(sw, sh, x, y, w, h).add(getStyle().toolTipX, getStyle().toolTipY, new Vector2i());
             }
         };
@@ -120,14 +121,6 @@ public class Button extends AbstractButton implements IBounded, ITextContext, IS
      */
     public Button setEnabled(boolean enable) {
         active = enable;
-        return this;
-    }
-
-    /**
-     * Hides or shows this button.
-     */
-    public Button setVisible(boolean visible) {
-        this.visible = visible;
         return this;
     }
 
@@ -199,7 +192,7 @@ public class Button extends AbstractButton implements IBounded, ITextContext, IS
     }
 
     @Override
-    public void tick() {
+    public void update(DeltaTracker deltaTracker) {
         update.accept(this);
     }
 
@@ -213,17 +206,17 @@ public class Button extends AbstractButton implements IBounded, ITextContext, IS
     }
 
     protected void renderBackground(GuiGraphicsExtractor context, Minecraft mc, int mouseX, int mouseY) {
-        context.blitSprite(RenderPipelines.GUI_TEXTURED, TEXTURES.get(active, isHoveredOrFocused()), getX(), getY(), getWidth(), getHeight(), ARGB.white(alpha));
+        context.blitSprite(GuiPipeline.TEXTURED, TEXTURES.get(active, isHighlighted()), getX(), getY(), getWidth(), getHeight(), ARGB.white(alpha));
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor context, int mouseX, int mouseY, float tickDelta) {
-        isHovered = isMouseOver(mouseX, mouseY);
+    protected void extractContents(GuiGraphicsExtractor context) {
+        isHovered = isMouseOver(context.mouseX(), context.mouseY());
         Minecraft mc = Minecraft.getInstance();
-        renderBackground(context, mc, mouseX, mouseY);
+        renderBackground(context, mc, context.mouseX(), context.mouseY());
         setMessage(getStyle().getText());
         if (getStyle().hasIcon()) {
-            getStyle().getIcon().render(context, getX(), getY(), mouseX, mouseY, tickDelta, alpha);
+            getStyle().getIcon().render(context, getX(), getY(), alpha);
         }
 
         int foreColor = getStyle().getColor();
@@ -234,9 +227,9 @@ public class Button extends AbstractButton implements IBounded, ITextContext, IS
         }
         int color = foreColor | Mth.ceil(alpha * 255F) << 24;
 
-        renderForeground(context, context.textRenderer(HoveredTextEffects.NONE, style -> style.withColor(color)), mouseX, mouseY);
-        if (getBounds().contains(mouseX, mouseY)) {
-            context.requestCursor(isActive() ? getCursor(mouseX, mouseY) : CursorTypes.NOT_ALLOWED);
+        renderForeground(context, context.textRenderer(HoveredTextEffects.NONE, style -> style.withColor(color)), context.mouseX(), context.mouseY());
+        if (getBounds().contains(context.mouseX(), context.mouseY())) {
+            context.requestCursor(isActive() ? getCursor(context.mouseX(), context.mouseY()) : CursorTypes.NOT_ALLOWED);
         }
     }
 

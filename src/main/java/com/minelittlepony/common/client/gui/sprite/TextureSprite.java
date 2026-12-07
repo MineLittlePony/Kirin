@@ -3,7 +3,7 @@ package com.minelittlepony.common.client.gui.sprite;
 import com.minelittlepony.common.client.gui.dimension.Bounds;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 
@@ -49,14 +49,9 @@ public class TextureSprite implements ISprite {
     }
 
     @Override
-    public void render(GuiGraphicsExtractor context, int x, int y, int mouseX, int mouseY, float tickDelta) {
-        render(context, x, y, mouseX, mouseY, tickDelta, 1);
-    }
-
-    @Override
-    public void render(GuiGraphicsExtractor context, int x, int y, int mouseX, int mouseY, float tickDelta, float alpha) {
+    public void render(GuiGraphicsExtractor context, int x, int y, float alpha) {
         context.blit(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 texture,
                 x + bounds.left, y + bounds.top,
                 textureBounds.left, textureBounds.top,

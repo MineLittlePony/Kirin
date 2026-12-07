@@ -82,16 +82,16 @@ public class Scrollbar implements Renderable, GuiEventListener, IBounded {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor context) {
         if (scrubber.getMaximum() <= 0) {
             return;
         }
 
-        scrubber.update(rootView.getBounds(), contentBounds, mouseX, mouseY, partialTicks, touching || dragging);
+        scrubber.update(rootView.getBounds(), contentBounds, context.mouseX(), context.mouseY(), context.partialTicks(), touching || dragging);
         renderScrubber(scrubber, orientation, context);
 
-        if (getBounds().contains(mouseX, mouseY)) {
-            float position = scrubber.getGrabPosition(orientation.pick(mouseX, mouseY));
+        if (getBounds().contains(context.mouseX(), context.mouseY())) {
+            float position = scrubber.getGrabPosition(orientation.pick(context.mouseX(), context.mouseY()));
             if (position >= 0 && position <= 1) {
                 context.requestCursor(orientation == ScrollOrientation.VERTICAL ? CursorTypes.RESIZE_NS : CursorTypes.RESIZE_EW);
             }
