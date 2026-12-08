@@ -4,8 +4,6 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.function.BiConsumer;
 
-import org.joml.Matrix3x2fStack;
-
 import com.minelittlepony.common.client.gui.dimension.Bounds;
 import com.minelittlepony.common.client.gui.dimension.Padding;
 import com.minelittlepony.common.client.gui.element.Scrollbar;
@@ -92,10 +90,9 @@ public class ScrollContainer extends GameGui implements NarratableEntry {
     @Override
     public final void extractRenderState(GuiGraphicsExtractor context) {
 
-        Matrix3x2fStack matrices = context.pose();
-        matrices.pushMatrix();
+        context.pose().pushMatrix();
         getBounds().scissor(context);
-        getBounds().translate(matrices);
+        getBounds().translate(context.pose());
 
         drawBackground(context);
 
@@ -105,9 +102,7 @@ public class ScrollContainer extends GameGui implements NarratableEntry {
         int subMouseX = mouseX < margin.left || mouseX > margin.left + getBounds().width ? -1000 : mouseX + getMouseXOffset();
         int subMouseY = mouseY < margin.top || mouseY > margin.top + getBounds().height ? -1000 : mouseY + getMouseYOffset();
 
-        GuiGraphicsExtractor subContext = new GuiGraphicsExtractor(minecraft, context.guiRenderState, subMouseX, subMouseY);
-        getBounds().scissor(subContext);
-        subContext.pose().set(context.pose());
+        GuiGraphicsExtractor subContext = GuiGraphicsUtil.copyWithMouse(context, subMouseX, subMouseY);
         subContext.pose().pushMatrix();
         subContext.pose().translate(
                 getScrollX() + getContentPadding().left,
@@ -116,8 +111,7 @@ public class ScrollContainer extends GameGui implements NarratableEntry {
 
         renderContents(subContext);
 
-        GuiGraphicsExtractor scrollbarContext = new GuiGraphicsExtractor(minecraft, context.guiRenderState, mouseX - margin.left, mouseY - margin.top);
-        scrollbarContext.pose().set(context.pose());
+        GuiGraphicsExtractor scrollbarContext = GuiGraphicsUtil.copyWithMouse(context, mouseX - margin.left, mouseY - margin.top);
         subContext.pose().pushMatrix();
         subContext.pose().translate(
                 margin.left,
@@ -128,7 +122,7 @@ public class ScrollContainer extends GameGui implements NarratableEntry {
 
         drawDecorations(context);
 
-        matrices.popMatrix();
+        context.pose().popMatrix();
 
         context.disableScissor();
 
@@ -136,6 +130,7 @@ public class ScrollContainer extends GameGui implements NarratableEntry {
 
         subContext.disableScissor();
         subContext.extractDeferredElements();
+        subContext.pose().popMatrix();
         subContext.pose().popMatrix();
     }
 

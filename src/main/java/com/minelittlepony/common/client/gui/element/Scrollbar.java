@@ -96,6 +96,9 @@ public class Scrollbar implements Renderable, GuiEventListener, IBounded {
                 context.requestCursor(orientation == ScrollOrientation.VERTICAL ? CursorTypes.RESIZE_NS : CursorTypes.RESIZE_EW);
             }
         }
+        if (dragging) {
+            context.requestCursor(orientation == ScrollOrientation.VERTICAL ? CursorTypes.RESIZE_NS : CursorTypes.RESIZE_EW);
+        }
     }
 
     private void renderScrubber(ScrollbarScrubber scrubber, ScrollOrientation orientation, GuiGraphicsExtractor context) {
