@@ -102,7 +102,9 @@ public class ScrollContainer extends GameGui implements NarratableEntry {
         int subMouseX = mouseX < margin.left || mouseX > margin.left + getBounds().width ? -1000 : mouseX + getMouseXOffset();
         int subMouseY = mouseY < margin.top || mouseY > margin.top + getBounds().height ? -1000 : mouseY + getMouseYOffset();
 
-        GuiGraphicsExtractor subContext = GuiGraphicsUtil.copyWithMouse(context, subMouseX, subMouseY);
+        GuiGraphicsExtractor subContext = GuiGraphicsUtil.copyWithMouse(context, subMouseX, subMouseY,
+                getMouseXOffset() + getContentPadding().left, getMouseYOffset() + getContentPadding().top
+        );
         subContext.pose().pushMatrix();
         subContext.pose().translate(
                 getScrollX() + getContentPadding().left,
