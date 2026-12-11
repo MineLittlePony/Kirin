@@ -18,7 +18,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(SkinTextureDownloader.class)
 abstract class MixinSkinTextureDownloader {
     private static final String FILTER_IMAGE = "processLegacySkin(Lcom/mojang/blaze3d/platform/NativeImage;Ljava/lang/String;)Lcom/mojang/blaze3d/platform/NativeImage;";
-    private static final String STRIP_COLOR = "net/minecraft/client/renderer/texture/SkinTextureDownloader.doNotchTransparencyHack(Lcom/mojang/blaze3d/platform/NativeImage;IIII)V";
     private static final String STRIP_ALPHA = "net/minecraft/client/renderer/texture/SkinTextureDownloader.setNoAlpha(Lcom/mojang/blaze3d/platform/NativeImage;IIII)V";
 
     @Inject(method = FILTER_IMAGE, at = @At("HEAD"))
@@ -40,8 +39,7 @@ abstract class MixinSkinTextureDownloader {
 
     // Sorry, Mahjon. Input validation is good 'n all, but this interferes with our other mods.
     @WrapOperation(method = FILTER_IMAGE, at = {
-            @At(value = "INVOKE", target = STRIP_ALPHA),
-            @At(value = "INVOKE", target = STRIP_COLOR)
+            @At(value = "INVOKE", target = STRIP_ALPHA)
     })
     private static void cancelAlphaStrip(NativeImage image, int x1, int y1, int x2, int y2,
             Operation<Void> operation,
